@@ -1,0 +1,49 @@
+Model Used: SARIMA (1,1,1)(1,1,1,12) 
+• Provides robust short-term forecasting by accounting for both trend 
+and seasonality. 
+• Forecast Duration: 30 days from the last available data point. 
+• Output includes predicted values and 95% confidence intervals. 
+import pandas as pd 
+import matplotlib.pyplot as plt 
+import streamlit as st 
+from statsmodels.tsa.statespace.sarimax import SARIMAX 
+from datetime import timedelta 
+# Title 
+st.title("      
+Amazon Stock Price Forecast - 30 Days") 
+# File upload 
+uploaded_file = st.file_uploader("Upload your AMZN.csv file", type="csv") 
+if uploaded_file is not None: 
+df = pd.read_csv(uploaded_file) 
+df['Date'] = pd.to_datetime(df['Date']) 
+df.set_index('Date', inplace=True) 
+# Display raw data 
+st.subheader("Raw Data") 
+st.dataframe(df.tail()) 
+# Close price 
+ts_data = df['Close'] 
+# Fit SARIMA model 
+model = SARIMAX(ts_data, order=(1, 1, 1), seasonal_order=(1, 1, 1, 12)) 
+results = model.fit(disp=False) 
+# Forecast 
+forecast_steps = 30 
+forecast = results.get_forecast(steps=forecast_steps) 
+forecast_index = pd.date_range(start=ts_data.index[-1] + 
+timedelta(days=1), periods=forecast_steps, freq='D') 
+forecast_series = pd.Series(forecast.predicted_mean, index=forecast_index) 
+conf_int = forecast.conf_int() 
+# Plot 
+fig, ax = plt.subplots(figsize=(14, 6)) 
+ax.plot(ts_data[-100:], label='Historical Close Price') 
+ax.plot(forecast_series, label='Forecast (Next 30 Days)', color='orange') 
+ax.fill_between(forecast_index, 
+conf_int.iloc[:, 0], 
+conf_int.iloc[:, 1], 
+color='orange', alpha=0.2) 
+ax.set_title('30-Day Forecast for Amazon Stock (Close Price)') 
+ax.set_xlabel('Date') 
+ax.set_ylabel('Price ($)') 
+ax.legend() 
+st.pyplot(fig) 
+else: 
+st.info("Please upload the AMZN.csv file to generate the forecast.")
