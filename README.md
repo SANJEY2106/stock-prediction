@@ -1,41 +1,71 @@
-# stock-prediction
-This project presents a time-series analysis and forecast of Amazon's stock  prices using historical data provided in AMZN.csv. The goal is to understand  trends in stock prices and provide a reliable short-term (30-day) forecast  using SARIMA modeling. 
-Step 1: Install Required Libraries 
-If not already installed, run: 
-pip install pandas matplotlib statsmodels 
-Step 2: Python Code 
-python 
-import pandas as pd 
-import matplotlib.pyplot as plt 
-from statsmodels.tsa.statespace.sarimax import SARIMAX 
-from datetime import timedelta 
-# Load your data 
-df = pd.read_csv('AMZN.csv') 
-df['Date'] = pd.to_datetime(df['Date']) 
-df.set_index('Date', inplace=True) 
-# Use only the 'Close' column 
-ts_data = df['Close'] 
-# Fit SARIMA model 
-model = SARIMAX(ts_data, order=(1, 1, 1), seasonal_order=(1, 1, 1, 12)) 
-results = model.fit(disp=False) 
-# Forecast 30 days 
-forecast_steps = 30 
-forecast = results.get_forecast(steps=forecast_steps) 
-forecast_index = pd.date_range(start=ts_data.index[-1] + timedelta(days=1), 
-periods=forecast_steps, freq='D') 
-forecast_series = pd.Series(forecast.predicted_mean, index=forecast_index) 
-conf_int = forecast.conf_int() 
-# Plot 
-plt.figure(figsize=(14, 6)) 
-plt.plot(ts_data[-100:], label='Historical Close Price') 
-plt.plot(forecast_series, label='Forecast (Next 30 Days)', color='orange') 
-plt.fill_between(forecast_index, 
-conf_int.iloc[:, 0], 
-conf_int.iloc[:, 1], 
-color='orange', alpha=0.2) 
-plt.title('30-Day Forecast for Amazon Stock (Close Price)') 
-plt.xlabel('Date') 
-plt.ylabel('Price ($)') 
-plt.legend() 
-plt.tight_layout() 
-plt.show()
+# 📈 Stock Prediction Using Time Series Analysis
+
+## 📌 Introduction
+Stock market analysis plays a crucial role in financial decision-making. This project focuses on analyzing and forecasting Amazon’s stock prices using historical market data. By applying time-series analysis techniques, the project aims to identify trends, understand price movements, and generate a reliable short-term stock price forecast.
+
+---
+
+## 🔍 Project Overview
+The **Stock Prediction** project performs a comprehensive time-series analysis on Amazon’s historical stock price data (`AMZN.csv`). The workflow includes data cleaning, preprocessing, exploratory data analysis, visualization, and forecasting using the **SARIMA (Seasonal AutoRegressive Integrated Moving Average)** model.  
+The final output provides a **30-day stock price forecast** along with confidence intervals, helping users gain insights into potential future price movements.
+
+---
+
+## 🚀 Features
+- Historical stock data analysis  
+- Data cleaning and preprocessing  
+- Time-series visualization of stock trends  
+- Daily price range and trading volume analysis  
+- Monthly average closing price analysis  
+- SARIMA-based 30-day stock price forecasting  
+- Confidence interval visualization  
+- Clear and interpretable plots for analysis  
+
+---
+
+## 🛠️ Technologies Used
+- **Python 3.7+**
+- **Pandas** – data manipulation and analysis  
+- **Matplotlib** – data visualization  
+- **Statsmodels** – SARIMA forecasting model  
+- **Streamlit** (optional) – interactive dashboard  
+- **Git & GitHub** – version control  
+
+---
+
+## 📁 Project Structure
+stock-prediction/
+│
+├── data_cleaning/
+│ └── clean_preprocess.py
+│
+├── images/
+│ ├── daily-price-range.jpg
+│ ├── monthly-avg.jpg
+│ ├── trading-volume.jpg
+│ └── closing-price.jpg
+│
+├── AMZN.csv
+├── README.md
+└── requirements.txt
+
+---
+
+## ▶️ How It Works
+1. Load historical stock data (`AMZN.csv`)
+2. Convert date column and set it as index
+3. Perform data validation and preprocessing
+4. Visualize trends and volatility
+5. Train SARIMA model on closing price data
+6. Generate 30-day forecast with confidence intervals
+
+---
+
+## ✅ Final Conclusion
+This project successfully demonstrates the application of time-series analysis for stock price forecasting. By leveraging SARIMA modeling, it provides meaningful insights into Amazon’s stock price behavior and delivers a reliable short-term forecast. The visualizations and structured workflow make this project a practical tool for financial analysis and a strong foundation for further enhancements such as real-time data integration and advanced predictive models.
+
+---
+
+## 👨‍💻 Author
+**Sanjey S**  
+GitHub: https://github.com/SANJEY2106
