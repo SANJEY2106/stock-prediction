@@ -1,0 +1,56 @@
+Data cleaning and preprocessing are crucial for ensuring the quality, 
+consistency, and usability of time-series data before any analysis or modeling. 
+The following steps were applied to the AMZN.csv dataset: 
+1. Date Column Conversion 
+• The Date column in the dataset was initially of type object (string). 
+• Converted it to Python’s datetime format using: 
+Python 
+df['Date'] = pd.to_datetime(df['Date']) 
+• This conversion enables accurate time-based indexing, sorting, and 
+resampling—essential for time-series analysis and forecasting. 
+2. Handling Missing Values 
+• A thorough check was performed using: 
+python 
+df.isnull().sum() 
+• Result: No missing values were found in any of the columns (Open, 
+High, Low, Close, Adj Close, Volume). 
+3. Duplicate Record Detection 
+• Checked for duplicated entries based on the Date column: 
+python 
+df.duplicated(subset='Date').sum() 
+• Result: No duplicates found. 
+• Nonetheless, a safety measure was applied to remove any potential 
+duplicates: 
+python 
+df = df.drop_duplicates(subset='Date') 
+4. Chronological Sorting 
+• Time series models require chronological order. 
+• Ensured that the data was sorted in ascending order of dates: 
+Python 
+df = df.sort_values(by='Date') 
+5. Indexing by Date 
+• After cleaning, the Date column was set as the DataFrame index: 
+python 
+df.set_index('Date', inplace=True) 
+• This enhances performance for time-based operations (e.g., resampling, 
+forecasting, windowing). 
+6. Derived Column (Optional) 
+• An additional column Price Range was created for exploratory analysis: 
+python 
+df['Price Range'] = df['High'] - df['Low'] 
+• This column helps analyze daily volatility in the stock price. 
+Summary Table 
+Task 
+Status 
+Convert Date to datetime      
+Completed 
+Handle missing values      
+None found 
+Remove duplicates      
+None found 
+Sort by date      
+Completed 
+Set date as index      
+Completed 
+Add derived column      
+Optional but done 
