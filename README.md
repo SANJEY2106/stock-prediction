@@ -59,7 +59,7 @@ SARIMA is highly effective for:
 - Capturing seasonal patterns
 - Identifying long-term trends
 - Handling time-series dependencies
-- Producing reliable short-term forecasts
+- Producing reliable short-term forecasts.
 
 ---
 
